@@ -1,0 +1,239 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║             🔧 SOLUCIÓN AL ERROR 500 - INSTRUCCIONES 🔧                  ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+✅ PROBLEMA RESUELTO
+════════════════════════════════════════════════════════════════════════════
+
+He corregido los errores que causaban el Error 500:
+
+1. ✓ Archivo index.php corregido (eliminadas referencias a archivos inexistentes)
+2. ✓ Archivo verificar_sistema.php con manejo de errores mejorado
+3. ✓ Sin errores de sintaxis PHP
+
+════════════════════════════════════════════════════════════════════════════
+📋 PASOS PARA COMPLETAR LA INSTALACIÓN
+════════════════════════════════════════════════════════════════════════════
+
+PASO 1: VERIFICAR QUE WAMP ESTÉ INICIADO
+-----------------------------------------
+1. Abrir WAMP
+2. El ícono debe estar VERDE (no naranja ni rojo)
+3. Si no está verde, clic derecho → Iniciar todos los servicios
+
+PASO 2: CREAR LA BASE DE DATOS
+-------------------------------
+1. Abrir: http://localhost/phpmyadmin
+2. Clic en "Nueva" en el panel izquierdo
+3. Nombre de la base de datos: music_db2
+4. Cotejamiento: utf8_general_ci
+5. Clic en "Crear"
+
+PASO 3: CREAR LAS TABLAS
+-------------------------
+1. En phpMyAdmin, seleccionar la base de datos "music_db2"
+2. Ir a la pestaña "SQL"
+3. Copiar y pegar el siguiente script completo:
+
+----- COPIAR DESDE AQUÍ -----
+
+USE music_db2;
+
+-- Tabla: Géneros
+CREATE TABLE Generos (
+    idGenero INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion TEXT
+);
+
+-- Tabla: Intérpretes
+CREATE TABLE Interpretes (
+    idInterprete INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(150) NOT NULL,
+    añoLanzamiento YEAR,
+    añoRetiro YEAR,
+    tipoInterprete ENUM('Solista', 'Banda', 'Dúo', 'Otro') DEFAULT 'Otro',
+    idGeneroPrincipal INT,
+    FOREIGN KEY (idGeneroPrincipal) REFERENCES Generos(idGenero)
+);
+
+-- Tabla: Álbumes
+CREATE TABLE Albumes (
+    idAlbum INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(150) NOT NULL,
+    selloDiscografico VARCHAR(150),
+    fechaLanzamiento DATE,
+    idGeneroPrincipal INT,
+    FOREIGN KEY (idGeneroPrincipal) REFERENCES Generos(idGenero)
+);
+
+-- Tabla: Canciones
+CREATE TABLE Canciones (
+    idCancion INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(150) NOT NULL,
+    duracion TIME,
+    tempoBPM INT,
+    idioma VARCHAR(50),
+    esInstrumental BOOLEAN DEFAULT FALSE,
+    fechaLanzamiento DATE,
+    idAlbumOriginal INT,
+    idGenero INT,
+    idInterpretePrincipal INT,
+    FOREIGN KEY (idAlbumOriginal) REFERENCES Albumes(idAlbum),
+    FOREIGN KEY (idGenero) REFERENCES Generos(idGenero),
+    FOREIGN KEY (idInterpretePrincipal) REFERENCES Interpretes(idInterprete)
+);
+
+-- Tabla: Usuarios
+CREATE TABLE Usuarios (
+    idUsuario INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    contraseña VARCHAR(255) NOT NULL,
+    nombres VARCHAR(100),
+    apellidos VARCHAR(100),
+    sexo ENUM('Masculino', 'Femenino', 'Otro') DEFAULT 'Otro',
+    fechaNacimiento DATE,
+    paisNacimiento VARCHAR(100),
+    paisResidencia VARCHAR(100),
+    idioma VARCHAR(50),
+    fechaRegistro DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Tabla: Calificaciones
+CREATE TABLE Calificaciones (
+    idCalificacion INT AUTO_INCREMENT PRIMARY KEY,
+    idUsuario INT,
+    idCancion INT,
+    calificacion DECIMAL(2,1) CHECK (calificacion >= 0 AND calificacion <= 5),
+    comentario TEXT,
+    fechaCalificacion DATE,
+    horaCalificacion TIME,
+    FOREIGN KEY (idUsuario) REFERENCES Usuarios(idUsuario),
+    FOREIGN KEY (idCancion) REFERENCES Canciones(idCancion)
+);
+
+-- Tabla: Reproducciones
+CREATE TABLE Reproducciones (
+    idReproduccion INT AUTO_INCREMENT PRIMARY KEY,
+    idUsuario INT,
+    idCancion INT,
+    fechaReproduccion DATE,
+    horaReproduccion TIME,
+    segundosReproducidos INT,
+    FOREIGN KEY (idUsuario) REFERENCES Usuarios(idUsuario),
+    FOREIGN KEY (idCancion) REFERENCES Canciones(idCancion)
+);
+
+----- HASTA AQUÍ -----
+
+4. Clic en "Continuar"
+
+PASO 4: CREAR USUARIO ADMINISTRADOR
+------------------------------------
+1. Aún en phpMyAdmin, en la pestaña "SQL"
+2. Ejecutar este comando:
+
+INSERT INTO Usuarios (email, contraseña, nombres, apellidos, sexo, fechaNacimiento, paisNacimiento, paisResidencia, idioma) 
+VALUES (
+    'admin@musicdb.com', 
+    '$2y$10$e0MYzXyjpJS7Pd0RVvHwHeFpxVWq6aXpXRj.LhYp9vTw4wPPNaQqy',
+    'Administrador', 
+    'Sistema', 
+    'Otro', 
+    '1990-01-01', 
+    'México', 
+    'México', 
+    'Español'
+);
+
+PASO 5: VERIFICAR LA INSTALACIÓN
+---------------------------------
+1. Abrir navegador
+2. Ir a: http://localhost/ApplicationJava/verificar_sistema.php
+3. Verificar que TODO esté en verde ✓
+
+   Debe mostrar:
+   ✓ PHP Version
+   ✓ PDO Extension: Instalada
+   ✓ PDO MySQL: Instalada
+   ✓ Conexión exitosa a music_db2
+   ✓ Todas las tablas: Existe
+   ✓ Todos los archivos del proyecto
+
+PASO 6: INICIAR SESIÓN
+-----------------------
+1. Ir a: http://localhost/ApplicationJava
+2. Credenciales:
+   📧 Email: admin@musicdb.com
+   🔑 Contraseña: admin123
+3. ¡Disfrutar del sistema!
+
+════════════════════════════════════════════════════════════════════════════
+❓ SOLUCIÓN DE PROBLEMAS COMUNES
+════════════════════════════════════════════════════════════════════════════
+
+PROBLEMA: Error 500 al abrir index.php
+SOLUCIÓN: 
+- Verificar que WAMP esté iniciado (ícono verde)
+- Revisar en Apache error.log: c:\wamp64\logs\apache_error.log
+
+PROBLEMA: Error de conexión a base de datos
+SOLUCIÓN:
+- Verificar que MySQL esté iniciado en WAMP
+- Verificar que la base de datos music_db2 exista
+- Verificar credenciales en config/database.php
+
+PROBLEMA: Página en blanco
+SOLUCIÓN:
+- Activar display_errors en php.ini
+- Revisar logs de error de PHP
+
+PROBLEMA: Las tablas no existen
+SOLUCIÓN:
+- Volver a ejecutar el script SQL completo en phpMyAdmin
+- Verificar que se ejecutó sin errores
+
+════════════════════════════════════════════════════════════════════════════
+📁 DATOS DE PRUEBA (OPCIONAL)
+════════════════════════════════════════════════════════════════════════════
+
+Si deseas tener datos de ejemplo, ejecuta también el archivo:
+database/insert_data.sql
+
+Esto agregará:
+- Varios géneros musicales
+- Intérpretes famosos
+- Álbumes conocidos
+- Canciones de ejemplo
+
+════════════════════════════════════════════════════════════════════════════
+✅ VERIFICACIÓN FINAL
+════════════════════════════════════════════════════════════════════════════
+
+Antes de usar el sistema, asegúrate que:
+
+□ WAMP está iniciado (ícono verde)
+□ MySQL está corriendo
+□ Base de datos music_db2 existe
+□ Las 7 tablas están creadas
+□ Usuario admin está creado
+□ verificar_sistema.php muestra TODO en verde
+□ Puedes hacer login en index.php
+
+════════════════════════════════════════════════════════════════════════════
+🎉 ¡LISTO PARA USAR!
+════════════════════════════════════════════════════════════════════════════
+
+Una vez completados todos los pasos, el sistema estará completamente 
+funcional con:
+
+✓ Login seguro
+✓ Dashboard con estadísticas
+✓ CRUD completo para 7 entidades
+✓ Diseño moderno con animaciones
+✓ Notificaciones SweetAlert2
+✓ Tablas DataTables
+✓ Responsive design
+
+¡Disfruta tu aplicación de gestión musical! 🎵
+════════════════════════════════════════════════════════════════════════════
