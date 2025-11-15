@@ -1,7 +1,8 @@
 <div class="sidebar">
     <div class="sidebar-header">
         <i class="fas fa-music"></i>
-        <h3>Music DB2</h3>
+        <h3>Play Music</h3>
+        <p>Sistema de Gestión Musical</p>
     </div>
     
     <div class="user-info">
