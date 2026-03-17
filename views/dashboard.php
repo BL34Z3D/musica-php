@@ -17,12 +17,17 @@ if(!isset($_SESSION['usuario_id'])) {
     <style>
         :root {
             --sidebar-width: 260px;
-            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            --sidebar-bg: #1a1a2e;
-            --sidebar-hover: #16213e;
-            --content-bg: #f8f9fa;
+            --primary-color: #00d4ff;
+            --secondary-color: #ff006e;
+            --tertiary-color: #8338ec;
+            --primary-gradient: linear-gradient(135deg, #00d4ff, #8338ec);
+            --secondary-gradient: linear-gradient(135deg, #ff006e, #8338ec);
+            --success-gradient: linear-gradient(135deg, #00d4ff, #00b8d4);
+            --sidebar-bg: #0a0a15;
+            --sidebar-hover: #151529;
+            --content-bg: #0f0f1e;
+            --card-bg: #1a1a2e;
+            --border-color: #00d4ff;
         }
         
         * {
@@ -32,9 +37,10 @@ if(!isset($_SESSION['usuario_id'])) {
         }
         
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: var(--content-bg);
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
             overflow-x: hidden;
+            color: #e0e0e0;
         }
         
         /* Sidebar Moderna */
@@ -44,30 +50,33 @@ if(!isset($_SESSION['usuario_id'])) {
             top: 0;
             height: 100vh;
             width: var(--sidebar-width);
-            background: var(--sidebar-bg);
+            background: linear-gradient(180deg, var(--sidebar-bg) 0%, #151529 100%);
             padding: 0;
             transition: all 0.3s ease;
             z-index: 1000;
+            border-right: 2px solid var(--primary-color);
+            box-shadow: 10px 0 30px rgba(0, 212, 255, 0.1);
             box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
         }
         
         .sidebar-header {
-            padding: 30px 20px;
-            background: var(--primary-gradient);
+            padding: 35px 20px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(131, 56, 236, 0.1));
             text-align: center;
-            border-bottom: 3px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 2px solid var(--primary-color);
         }
         
         .sidebar-header i {
             font-size: 50px;
-            color: white;
+            color: var(--primary-color);
             margin-bottom: 10px;
-            animation: pulse 2s infinite;
+            animation: glow 2s infinite;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
         }
         
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
+        @keyframes glow {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px #00d4ff); }
+            50% { transform: scale(1.05); filter: drop-shadow(0 0 15px #00d4ff); }
         }
         
         .sidebar-header h3 {
@@ -75,10 +84,14 @@ if(!isset($_SESSION['usuario_id'])) {
             margin: 0;
             font-weight: bold;
             font-size: 24px;
+            background: linear-gradient(135deg, #00d4ff, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
         
         .sidebar-header p {
-            color: rgba(255, 255, 255, 0.8);
+            color: rgba(160, 160, 176, 0.8);
             margin: 5px 0 0 0;
             font-size: 12px;
         }
@@ -102,25 +115,48 @@ if(!isset($_SESSION['usuario_id'])) {
             display: flex;
             align-items: center;
             padding: 15px 25px;
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(192, 192, 208, 0.8);
             text-decoration: none;
             transition: all 0.3s ease;
             border-left: 3px solid transparent;
             margin: 5px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sidebar-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+            transform: scaleY(0);
+            transform-origin: center;
+            transition: transform 0.3s ease;
         }
         
         .sidebar-item:hover {
-            background: var(--sidebar-hover);
-            color: white;
-            border-left-color: #667eea;
+            background: rgba(0, 212, 255, 0.15);
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
             transform: translateX(5px);
         }
         
+        .sidebar-item:hover::before {
+            transform: scaleY(1);
+        }
+        
         .sidebar-item.active {
-            background: var(--sidebar-hover);
-            color: white;
-            border-left-color: #667eea;
-            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(131, 56, 236, 0.1));
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        
+        .sidebar-item.active::before {
+            transform: scaleY(1);
         }
         
         .sidebar-item i {
@@ -142,19 +178,20 @@ if(!isset($_SESSION['usuario_id'])) {
             left: var(--sidebar-width);
             right: 0;
             height: 70px;
-            background: white;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(26, 26, 46, 0.85));
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.15);
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 0 30px;
             z-index: 999;
+            border-bottom: 2px solid var(--primary-color);
         }
         
         .navbar-left h4 {
             margin: 0;
-            color: #333;
-            font-weight: 600;
+            color: var(--primary-color);
+            font-weight: 700;
         }
         
         .navbar-right {
@@ -168,80 +205,104 @@ if(!isset($_SESSION['usuario_id'])) {
             align-items: center;
             gap: 12px;
             padding: 8px 15px;
-            background: var(--primary-gradient);
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(131, 56, 236, 0.1));
             border-radius: 25px;
             cursor: pointer;
             transition: all 0.3s;
+            border: 1px solid var(--primary-color);
         }
         
         .user-info:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4);
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.25), rgba(131, 56, 236, 0.2));
         }
         
         .user-avatar {
             width: 40px;
             height: 40px;
-            background: white;
+            background: linear-gradient(135deg, #00d4ff, #8338ec);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #667eea;
+            color: white;
             font-weight: bold;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
         }
         
         .user-name {
             color: white;
-            font-weight: 500;
+            font-weight: 600;
         }
         
         .logout-btn {
-            background: #ff4757;
+            background: linear-gradient(135deg, #ff006e, #c2185b);
             color: white;
             border: none;
             padding: 10px 20px;
             border-radius: 20px;
             cursor: pointer;
             transition: all 0.3s;
-            font-weight: 500;
+            font-weight: 600;
+            box-shadow: 0 0 15px rgba(255, 0, 110, 0.3);
         }
         
         .logout-btn:hover {
-            background: #ff3838;
+            background: linear-gradient(135deg, #ff1744, #d81b60);
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3);
+            box-shadow: 0 8px 25px rgba(255, 0, 110, 0.5);
         }
         
         /* Área de Contenido */
         .main-content {
             margin-left: var(--sidebar-width);
             margin-top: 70px;
-            padding: 30px;
+            padding: 30px 40px;
             min-height: calc(100vh - 70px);
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
         }
         
         .content-card {
-            background: white;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(26, 26, 46, 0.5));
             border-radius: 20px;
             padding: 30px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.1);
             margin-bottom: 30px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .content-card:hover {
+            box-shadow: 0 12px 35px rgba(0, 212, 255, 0.15);
+            border-color: rgba(0, 212, 255, 0.4);
+            transform: translateY(-5px);
         }
         
         .welcome-section {
-            background: var(--primary-gradient);
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(131, 56, 236, 0.1));
             color: white;
             border-radius: 20px;
             padding: 40px;
             margin-bottom: 30px;
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+            border: 2px solid var(--primary-color);
+            border-left: 5px solid var(--primary-color);
         }
         
         .welcome-section h1 {
             font-size: 36px;
             font-weight: bold;
             margin-bottom: 10px;
+            background: linear-gradient(135deg, #00d4ff, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .welcome-section p {
+            color: #a0a0b0;
         }
         
         .stats-grid {
@@ -252,7 +313,7 @@ if(!isset($_SESSION['usuario_id'])) {
         }
         
         .stat-card {
-            background: white;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(26, 26, 46, 0.5));
             border-radius: 15px;
             padding: 25px;
             display: flex;
@@ -260,11 +321,14 @@ if(!isset($_SESSION['usuario_id'])) {
             gap: 20px;
             transition: all 0.3s;
             cursor: pointer;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            backdrop-filter: blur(10px);
         }
         
         .stat-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 212, 255, 0.2);
+            border-color: rgba(0, 212, 255, 0.4);
         }
         
         .stat-icon {
@@ -276,23 +340,24 @@ if(!isset($_SESSION['usuario_id'])) {
             justify-content: center;
             font-size: 28px;
             color: white;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
         }
         
-        .stat-icon.purple { background: var(--primary-gradient); }
-        .stat-icon.pink { background: var(--secondary-gradient); }
-        .stat-icon.blue { background: var(--success-gradient); }
-        .stat-icon.orange { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .stat-icon.purple { background: linear-gradient(135deg, #8338ec, #5a189a); }
+        .stat-icon.pink { background: linear-gradient(135deg, #ff006e, #c2185b); }
+        .stat-icon.blue { background: linear-gradient(135deg, #00d4ff, #00b8d4); }
+        .stat-icon.orange { background: linear-gradient(135deg, #ff9500, #ff6d00); }
         
         .stat-info h3 {
             margin: 0;
             font-size: 32px;
             font-weight: bold;
-            color: #333;
+            color: var(--primary-color);
         }
         
         .stat-info p {
             margin: 5px 0 0 0;
-            color: #666;
+            color: #a0a0b0;
             font-size: 14px;
         }
         

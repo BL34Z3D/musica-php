@@ -1,9 +1,9 @@
 <?php
 class Database {
     private $host = "localhost";
-    private $db_name = "musica_bd";
-    private $username = "FILANTROPO";
-    private $password = "qwertyuiop777";
+    private $db_name = "music_db2";
+    private $username = "root";
+    private $password = "";
     public $conn;
 
     public function getConnection() {

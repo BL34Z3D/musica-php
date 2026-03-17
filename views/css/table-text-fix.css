@@ -1,0 +1,71 @@
+/* ===== TABLE TEXT VISIBILITY FIX ===== */
+
+/* Force all table text to be white and visible */
+.table {
+    --bs-table-color: #ffffff !important;
+    color: #ffffff !important;
+}
+
+.table tbody td,
+.table tbody th {
+    color: #ffffff !important;
+    background: transparent !important;
+    font-weight: 500;
+}
+
+.table thead th {
+    color: #00d4ff !important;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(131, 56, 236, 0.2)) !important;
+    border-bottom: 2px solid #00d4ff !important;
+}
+
+/* Ensure DataTables text is visible */
+.dataTables_wrapper .table tbody tr,
+.dataTables_wrapper .table tbody td {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+.dataTables_wrapper .table tbody tr:hover {
+    background: rgba(0, 212, 255, 0.12) !important;
+}
+
+/* All table text colors */
+table tbody tr td {
+    color: #ffffff !important;
+}
+
+table tbody tr {
+    background: transparent !important;
+}
+
+/* Bootstrap CSS Variables Override */
+.table-light {
+    --bs-table-bg: transparent !important;
+    --bs-table-color: #ffffff !important;
+}
+
+.table-dark {
+    --bs-table-bg: transparent !important;
+    --bs-table-color: #ffffff !important;
+}
+
+/* Ensure no color conflicts from Bootstrap */
+.dataTables_wrapper .table tbody {
+    background: transparent !important;
+}
+
+/* Specific fix for cell text */
+td {
+    color: #ffffff !important;
+}
+
+th {
+    color: #00d4ff !important;
+}
+
+/* Remove any opacity issues */
+.table tbody tr td {
+    opacity: 1 !important;
+    visibility: visible !important;
+}

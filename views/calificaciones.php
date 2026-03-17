@@ -28,6 +28,8 @@ $cancionesStmt = $cancion->read();
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/datatables-custom.css">
+    <link rel="stylesheet" href="css/table-text-fix.css">
 </head>
 <body>
     <?php include 'includes/sidebar.php'; ?>

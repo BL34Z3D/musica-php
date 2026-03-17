@@ -1,0 +1,317 @@
+/* ===== DATATABLES CUSTOM THEME ===== */
+
+/* Override Bootstrap Table Styles */
+.dataTables_wrapper .table,
+.dataTables_wrapper .table tbody td,
+.dataTables_wrapper .table tbody tr {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+/* DataTables Container */
+.dataTables_wrapper {
+    color: #ffffff !important;
+}
+
+/* DataTables Scroll Head & Body */
+.dataTables_scroll {
+    color: #ffffff !important;
+}
+
+/* DataTables Length & Filter Controls */
+.dataTables_length,
+.dataTables_filter {
+    margin-bottom: 15px;
+}
+
+.dataTables_length label,
+.dataTables_filter label {
+    color: #e0e0e0 !important;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    margin: 0;
+}
+
+.dataTables_length select,
+.dataTables_filter input[type="search"] {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 2px solid rgba(0, 212, 255, 0.2) !important;
+    color: #e0e0e0 !important;
+    padding: 10px 12px !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+}
+
+.dataTables_length select {
+    width: auto !important;
+}
+
+.dataTables_filter input[type="search"] {
+    width: 250px !important;
+}
+
+.dataTables_length select:focus,
+.dataTables_filter input[type="search"]:focus {
+    border-color: #00d4ff !important;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3) !important;
+    background: rgba(0, 212, 255, 0.1) !important;
+    color: #ffffff !important;
+}
+
+.dataTables_length select option,
+.dataTables_filter input::placeholder {
+    background: #1a1a2e;
+    color: #e0e0e0;
+}
+
+/* DataTables Table Wrapper */
+.dataTables_wrapper .table {
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 0;
+}
+
+/* Table Scroll Container */
+.dataTables_scrollBody {
+    background: transparent !important;
+}
+
+/* DataTables Table Header */
+.table thead th {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(131, 56, 236, 0.2)) !important;
+    color: #00d4ff !important;
+    border-bottom: 2px solid #00d4ff !important;
+    padding: 15px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    font-size: 12px !important;
+    letter-spacing: 0.5px;
+    border: none !important;
+    border-bottom: 2px solid rgba(0, 212, 255, 0.3) !important;
+}
+
+/* Table Body */
+.table tbody {
+    background: transparent !important;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid rgba(0, 212, 255, 0.1) !important;
+    transition: all 0.3s ease;
+    background: transparent !important;
+}
+
+.table tbody tr:hover {
+    background: rgba(0, 212, 255, 0.12) !important;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.15);
+}
+
+.table tbody td {
+    padding: 15px !important;
+    color: #ffffff !important;
+    font-weight: 500 !important;
+    border: none !important;
+    vertical-align: middle;
+    background: transparent !important;
+    display: table-cell !important;
+}
+
+/* Override Bootstrap's color for all td */
+.dataTables_wrapper td {
+    color: #ffffff !important;
+}
+
+/* Ensure text is visible */
+.table tbody tr td {
+    color: #ffffff !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+}
+
+/* DataTables Striped Rows */
+.table-striped tbody tr:nth-of-type(odd) {
+    background: rgba(0, 212, 255, 0.04) !important;
+}
+
+.table-striped tbody tr:nth-of-type(odd) td {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+.table-striped tbody tr:nth-of-type(even) td {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+/* Override any Bootstrap styling that might affect the table */
+.table tbody tr td {
+    --bs-table-accent-bg: transparent !important;
+    --bs-table-color: #ffffff !important;
+}
+
+/* DataTables Info */
+.dataTables_info {
+    color: #a0a0b0 !important;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 10px 0;
+    margin-top: 15px;
+}
+
+/* DataTables Pagination */
+.dataTables_paginate {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 212, 255, 0.1);
+    color: #e0e0e0;
+}
+
+.dataTables_paginate .pagination {
+    margin-bottom: 0;
+    gap: 5px;
+}
+
+.dataTables_paginate .paginate_button {
+    background: rgba(26, 26, 46, 0.8) !important;
+    border: 1px solid rgba(0, 212, 255, 0.2) !important;
+    color: #00d4ff !important;
+    padding: 8px 12px !important;
+    margin: 0px !important;
+    border-radius: 6px !important;
+    transition: all 0.3s ease !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.dataTables_paginate .paginate_button:hover {
+    background: rgba(0, 212, 255, 0.15) !important;
+    border-color: #00d4ff !important;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+}
+
+.dataTables_paginate .paginate_button.current {
+    background: linear-gradient(135deg, #00d4ff, #00d4ff) !important;
+    color: #0f0f1e !important;
+    border-color: #00d4ff !important;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4) !important;
+}
+
+.dataTables_paginate .paginate_button.current:hover {
+    background: linear-gradient(135deg, #00e5ff, #00d4ff) !important;
+}
+
+.dataTables_paginate .paginate_button.disabled {
+    background: rgba(160, 160, 176, 0.1) !important;
+    border-color: rgba(160, 160, 176, 0.2) !important;
+    color: rgba(160, 160, 176, 0.5) !important;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* DataTables Processing */
+.dataTables_processing {
+    background: rgba(0, 0, 0, 0.7) !important;
+    border: 2px solid #00d4ff !important;
+    border-radius: 8px !important;
+    color: #00d4ff !important;
+    font-weight: 600;
+    padding: 20px !important;
+}
+
+/* DataTables Sorting Icons */
+.dataTables_wrapper .table thead .sorting,
+.dataTables_wrapper .table thead .sorting_asc,
+.dataTables_wrapper .table thead .sorting_desc {
+    background-image: none !important;
+    position: relative;
+}
+
+.dataTables_wrapper .table thead .sorting::after,
+.dataTables_wrapper .table thead .sorting_asc::after,
+.dataTables_wrapper .table thead .sorting_desc::after {
+    content: '';
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: #00d4ff;
+}
+
+.dataTables_wrapper .table thead .sorting::after {
+    content: '\f0d7';
+    opacity: 0.3;
+}
+
+.dataTables_wrapper .table thead .sorting_asc::after {
+    content: '\f0d7';
+    opacity: 1;
+}
+
+.dataTables_wrapper .table thead .sorting_desc::after {
+    content: '\f0d8';
+    opacity: 1;
+}
+
+/* Remove Bootstrap Default Pagination Styles */
+.dataTables_paginate .pagination .page-link {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    color: #00d4ff !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+}
+
+/* Select All Checkbox */
+.dataTables_wrapper input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #00d4ff;
+}
+
+/* DataTables No Records Message */
+.dataTables_empty {
+    text-align: center;
+    color: #a0a0b0 !important;
+    padding: 20px !important;
+    font-style: italic;
+}
+
+/* Responsive Tables */
+@media (max-width: 768px) {
+    .dataTables_filter input[type="search"] {
+        width: 100% !important;
+        margin-top: 10px;
+    }
+
+    .dataTables_length {
+        margin-bottom: 15px;
+    }
+
+    .dataTables_paginate {
+        margin-top: 15px;
+    }
+
+    .dataTables_paginate .paginate_button {
+        padding: 6px 10px !important;
+        font-size: 12px;
+    }
+
+    .table thead th {
+        font-size: 11px !important;
+        padding: 10px !important;
+    }
+
+    .table tbody td {
+        padding: 10px !important;
+        font-size: 13px;
+    }
+}
